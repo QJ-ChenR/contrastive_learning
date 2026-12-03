@@ -287,3 +287,7 @@ python -m unittest discover -s tests -v
 - 连续分差监督参考 [Hofstätter et al., Margin-MSE](https://arxiv.org/abs/2010.02666)。本项目把检索教师分数替换为固定化学相似度，相关效果尚需 BGC 实验验证。
 - 参数适配使用 [Hu et al., LoRA](https://arxiv.org/abs/2106.09685) 的低秩适配思路，通过 PEFT 实现。
 - 表示梯度与逐输入重算的分离参考 [Gao et al., GradCache](https://aclanthology.org/2021.repl4nlp-1.31/)。本项目实现的是三元组 Margin-MSE 的逐序列重算，不依赖 GradCache 包，也没有构造大批量 InfoNCE 分母或跨步陈旧向量队列。
+
+## 8. 导出外部 B/E/G/H 的 LoRA 向量
+
+训练完成后，可按[LoRA 外部向量导出指南](lora-begh-export.md)在本机准备固定421条DNA输入包，在服务器加载所选 `best.pt` 的adapter/head并重新编码，回传最终256维单位向量后本地核验。入口为 `scripts/export_lora_begh.py`，独立于只支持内部validation/test的 `evaluate`；不修改训练checkpoint，也不运行聚类。本机未执行真实服务器GPU导出，成功状态以服务器报告及回传核验为准。
