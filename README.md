@@ -4,7 +4,7 @@
 
 创建日期：2026-11-20（Europe/Paris）。
 
-**当前状态：已完成 DNA 近同源分组、按 BGC／组划分及连续差值监督训练脚本；服务器真实 checkpoint 已通过全长 LoRA 资源探测。** 用户反馈 frozen/head 运行正常，LoRA 训练耗时较长；现提供[利用显存减少重算的配置与探测步骤](docs/dna-training.md#421-l40s-性能配置保留激活减少重算)，实际提速待服务器验证。最新入口：[训练指南](docs/dna-training.md)、[划分结果](data/processed/dna_homology_split_v1/summary.md)、[分组规则与复现](docs/homology-split.md)。原始数据、[初始清单快照](data/processed/benchmark_manifest_v1/summary.md)及全部产物关系保留。
+**当前状态：DNA 的 frozen/head/LoRA 首轮训练、验证和 B/E/G/H 三路聚类已完成；新增独立 ESM2 冻结特征与产物监督 head 模块。** ESM2 支持 BOS／残基 mean 两种片段池化，各自比较 frozen 与线性 head；共享既有 BGC 划分和连续差值监督，正式 ESM2 编码与训练尚未执行。入口：[ESM2 指南](docs/esm-head-training.md)、[DNA 训练指南](docs/dna-training.md)、[DNA 外部比较](docs/dna-threeway-begh-evaluation.md)、[划分结果](data/processed/dna_homology_split_v1/summary.md)、[分组规则](docs/homology-split.md)。原始数据、[初始清单快照](data/processed/benchmark_manifest_v1/summary.md)及全部产物关系保留。
 
 服务器依赖已统一为 [requirements.txt](requirements.txt)，对应已确认的 Python 3.11 / PyTorch 2.6 nightly / CUDA 12.4 / L40S 环境，补入 PEFT 0.18.1。安装、版本依据与 GPU 检查见[环境指南](docs/server-environment.md)。
 
@@ -22,7 +22,7 @@
 
 学习能够独立表示单个生物合成基因簇（BGC）的向量，使产生相似天然产物的 BGC 在向量空间中更接近，用于 BGC 相似性检索，并通过聚类检验其家族组织能力。
 
-当前第一步研究问题：用产物结构关系监督微调已有的 ModernBERT DNA encoder，能否比冻结 DNA 表示得到更适合产物检索的 BGC 向量？蛋白聚合器训练、与冻结 ESM2 的比较及独立 curated GCF 评估保留为研究方向。
+研究主线包括：用产物结构关系监督微调 ModernBERT DNA encoder，以及在冻结 ESM2 的 BGC 均值表示后训练线性 head。两者使用相同化学监督和检索协议。DNA 已有首轮结果，ESM2 当前已实现独立模块；可训练蛋白 attention 聚合器和 DNA–蛋白融合仍是后续方向。
 
 需要始终区分三个目标：
 
@@ -190,4 +190,4 @@ B/E/G/H 已经参与前期方法比较与设计决策，可以保留为固定比
 4. **已实现服务器训练流程**：固定连续差值 MSE、三种实验臂、训练集采样、验证选模、epoch 边界恢复和显式测试命令。服务器启动前运行 `audit` 和 `probe`，核实真实 checkpoint 及全长反向传播资源。
 5. 运行冻结／仅投影头／LoRA 三项比较；固定方案后重复种子并进行测试集和独立聚类评估，再决定是否扩展损失或模型。
 
-**当前已完成清单、同源划分和训练代码；本地验证使用合成的小型 ModernBERT checkpoint。** 排除记录仍保留，原始文件未删除。真实服务器 checkpoint 的全长资源验证、正式训练及生物学检索／聚类结果尚未完成；结构修复和蛋白远缘同源搜索也未实施。
+DNA 已完成正式训练、内部验证和 B/E/G/H 三路比较；完整内部 test 定量评价尚未完成，已有20条 test 的探索性人工近邻材料。ESM2 新模块、真实蛋白输入准备和 CPU 功能验证见 [ESM2 指南](docs/esm-head-training.md)，尚无正式 ESM2 head 成绩。排除记录与原始文件仍保留；蛋白远缘同源搜索未实施。

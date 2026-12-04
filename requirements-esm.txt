@@ -1,0 +1,6 @@
+# Add to the existing, working BGC feature-extraction environment.
+# This supplements its installed PyTorch / NumPy / Biopython; it does not
+# install or replace the server's CUDA, Torch or FlashAttention stack.
+# Head-only training needs Torch and NumPy, but does not import fair-esm.
+# B/E/G/H clustering uses the existing BGC_retrieve SciPy/scikit-learn stack.
+fair-esm==2.0.0
