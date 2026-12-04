@@ -133,3 +133,5 @@ with np.load(path, allow_pickle=False) as data:
 ```
 
 后续按原协议聚类时，应在同数据集、同预处理、同clusterer下主要比较 **LoRA−head**，frozen作为原始参考；不得按B/E/G/H结果重新挑LoRA epoch。本轮没有导出768维中间表示，也没有新增聚类条件或聚类结论。
+
+2026-12-04更新：服务器回传及同协议三路聚类已完成，结果、限制和复现命令见 [DNA frozen/head/LoRA 的 B/E/G/H 比较](dna-threeway-begh-evaluation.md)。该独立比较保留全部48个条件，以同条件 LoRA−head 为主对比。
